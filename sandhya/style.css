@@ -70,7 +70,7 @@ figure.big{position:relative}
 figure.big img{width:100%;height:auto}
 figcaption{font-size:15px;line-height:1.55;padding-top:9px;opacity:.85}
 .stack{display:grid;gap:22px}
-.stack .s2{width:62%;margin-left:auto;margin-top:-70px;box-shadow:0 0 0 8px var(--cream)}
+.stack .s2{width:62%;margin-left:auto;box-shadow:0 0 0 8px var(--cream)}
 /* timeline */
 .tl{list-style:none;margin-top:40px;border-left:0;position:relative}
 .tl:before{content:"";position:absolute;left:0;top:6px;bottom:30px;width:2px;background:#c5a15b;opacity:.7;transform-origin:top;transform:scaleY(1)}
@@ -141,7 +141,7 @@ footer .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:2
  .idol{grid-template-columns:1fr;gap:24px}.idol figure{max-width:300px}
  .three,.cg{grid-template-columns:1fr}
  .gal{grid-template-columns:repeat(2,1fr);gap:10px}
- .stack .s2{width:70%;margin-top:-50px}
+ .stack .s2{width:70%}
  .bar{display:flex}
  
 }
