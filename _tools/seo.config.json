@@ -1,0 +1,4 @@
+{
+  "site_url": "https://h55n.github.io/anjana-dham-previews",
+  "_comment": "The site's public base URL. This is the one place the address lives. Change site_url here, run _tools/set-site-url.py, commit. Every canonical, og:url, hreflang, JSON-LD @id, sitemap entry and robots.txt Sitemap line is rewritten from it."
+}

@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://h55n.github.io/anjana-dham-previews/sandhya/sitemap.xml
