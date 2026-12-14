@@ -1,2 +1,3 @@
-/*
-  X-Robots-Tag: noindex, nofollow
+# GitHub Pages ignores this file (it is Netlify syntax).
+# Kept deliberately empty of headers: this site is meant to be
+# crawlable, so nothing here may send a noindex instruction.
