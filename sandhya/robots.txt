@@ -1,2 +1,5 @@
+# Preview variants only: kept out of search on purpose. When one variant
+# moves to the temple's own domain, delete the Disallow line below, allow
+# crawling, and add a Sitemap line pointing at that domain's sitemap.xml.
 User-agent: *
 Disallow: /

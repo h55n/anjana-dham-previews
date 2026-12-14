@@ -1,11 +1,11 @@
 (function(){
-var d=document,H=d.documentElement.lang==='hi';
+var STR={"hi":{"copied":"कॉपी हो गया","thanks":"धन्यवाद।","needName":"कृपया नाम लिखें।","badMobile":"10 अंक का सही मोबाइल नंबर लिखें।","needMsg":"कृपया अपना सवाल लिखें।","needOk":"आगे बढ़ने के लिए सहमति दें।","fixFields":"कृपया ऊपर के लाल निशान वाले खाने ठीक करें।","joinIntro":"नमस्ते, मैं ट्रस्ट की सदस्यता में रुचि रखता/रखती हूँ।","lName":"नाम: ","lFather":"पिता/पति: ","lMobile":"मोबाइल: ","lAddr":"पता: ","lNote":"संदेश: ","enqIntro":"नमस्ते, मेरा एक सवाल है।","lTopic":"विषय: ","ready":"आपका संदेश तैयार है। WhatsApp खुलेगा, वहाँ \"भेजें\" दबाएँ। अगर न खुले तो नीचे का बटन दबाएँ।","open":"WhatsApp खोलें"},"en":{"copied":"Copied","thanks":"Thank you.","needName":"Please enter your name.","badMobile":"Enter a valid 10-digit mobile number.","needMsg":"Please write your question.","needOk":"Please tick to continue.","fixFields":"Please fix the fields marked above.","joinIntro":"Hello, I am interested in trust membership.","lName":"Name: ","lFather":"Father/husband: ","lMobile":"Mobile: ","lAddr":"Address: ","lNote":"Note: ","enqIntro":"Hello, I have a question.","lTopic":"Topic: ","ready":"Your message is ready. WhatsApp will open; tap Send there. If it does not open, use the button below.","open":"Open WhatsApp"},"mr":{"copied":"कॉपी झाले","thanks":"धन्यवाद.","needName":"कृपया नाव लिहा.","badMobile":"१० अंकी बरोबर मोबाइल क्रमांक लिहा.","needMsg":"कृपया तुमचा प्रश्न लिहा.","needOk":"पुढे जाण्यासाठी संमती द्या.","fixFields":"कृपया वर लाल रंगात दाखवलेले रकाने दुरुस्त करा.","joinIntro":"नमस्कार, मला ट्रस्टच्या सदस्यत्वात रस आहे.","lName":"नाव: ","lFather":"वडील/पती: ","lMobile":"मोबाइल: ","lAddr":"पत्ता: ","lNote":"संदेश: ","enqIntro":"नमस्कार, मला एक प्रश्न आहे.","lTopic":"विषय: ","ready":"तुमचा संदेश तयार आहे. WhatsApp उघडेल, तिथे \"पाठवा\" दाबा. न उघडल्यास खालील बटण दाबा.","open":"WhatsApp उघडा"},"kn":{"copied":"ನಕಲಿಸಲಾಗಿದೆ","thanks":"ಧನ್ಯವಾದಗಳು.","needName":"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ.","badMobile":"ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.","needMsg":"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಬರೆಯಿರಿ.","needOk":"ಮುಂದುವರಿಯಲು ಸಮ್ಮತಿ ನೀಡಿ.","fixFields":"ದಯವಿಟ್ಟು ಮೇಲೆ ಕೆಂಪು ಗುರುತಿಸಿದ ಕ್ಷೇತ್ರಗಳನ್ನು ಸರಿಪಡಿಸಿ.","joinIntro":"ನಮಸ್ಕಾರ, ನನಗೆ ಟ್ರಸ್ಟ್ ಸದಸ್ಯತ್ವದಲ್ಲಿ ಆಸಕ್ತಿ ಇದೆ.","lName":"ಹೆಸರು: ","lFather":"ತಂದೆ/ಪತಿ: ","lMobile":"ಮೊಬೈಲ್: ","lAddr":"ವಿಳಾಸ: ","lNote":"ಸಂದೇಶ: ","enqIntro":"ನಮಸ್ಕಾರ, ನನಗೆ ಒಂದು ಪ್ರಶ್ನೆ ಇದೆ.","lTopic":"ವಿಷಯ: ","ready":"ನಿಮ್ಮ ಸಂದೇಶ ಸಿದ್ಧವಾಗಿದೆ. WhatsApp ತೆರೆಯುತ್ತದೆ, ಅಲ್ಲಿ \"ಕಳುಹಿಸಿ\" ಒತ್ತಿ. ತೆರೆಯದಿದ್ದರೆ ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ.","open":"WhatsApp ತೆರೆಯಿರಿ"}};var d=document,LG=d.documentElement.lang||'hi',H=LG==='hi',S=STR[LG]||STR.hi;
 var chips=d.querySelectorAll('.chip'),items=d.querySelectorAll('.gal figure');
 chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});var f=c.dataset.f;items.forEach(function(i){i.hidden=!(f==='all'||i.dataset.cat===f)})})});
 var url=location.href.split('#')[0],title=d.title;
 function share(){if(navigator.share){navigator.share({title:title,url:url}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(title+' '+url),'_blank','noopener')}}
 ['share','share2'].forEach(function(id){var b=d.getElementById(id);if(b)b.addEventListener('click',share)});
-var cp=d.getElementById('copy');if(cp)cp.addEventListener('click',function(){var o=function(){cp.textContent=H?'कॉपी हो गया':'Copied'};if(navigator.clipboard){navigator.clipboard.writeText(url).then(o)}else{o()}});
+var cp=d.getElementById('copy');if(cp)cp.addEventListener('click',function(){var o=function(){cp.textContent=S.copied};if(navigator.clipboard){navigator.clipboard.writeText(url).then(o)}else{o()}});
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.__sw){navigator.serviceWorker.register(window.__sw).catch(function(){})}
 /* scroll reveals */
 var rv=d.querySelectorAll('section h2,section .lab,.katha-t p,.two>div,.three .card,.step,.fest div,.tl,.tl li,.idol,.cg figure,.band,.vgrid>div,details.q,.gal figure,.fsec');
@@ -14,7 +14,7 @@ if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(fu
 rv.forEach(function(el,i){if(el.closest('.hero'))return;el.classList.add('rv');if(i%3===1)el.classList.add('d1');if(i%3===2)el.classList.add('d2');io.observe(el)})}
 else{rv.forEach(function(el){el.classList.add('in')})}
 /* language switch fade */
-d.querySelectorAll('a.lang,a.lsw').forEach(function(a){a.addEventListener('click',function(e){if(reduce||e.metaKey||e.ctrlKey)return;e.preventDefault();d.body.classList.add('leave');var h=a.href;setTimeout(function(){location.href=h},200)})});
+d.querySelectorAll('.langm a,a.lsw').forEach(function(a){a.addEventListener('click',function(e){if(reduce||e.metaKey||e.ctrlKey)return;e.preventDefault();d.body.classList.add('leave');var h=a.href;setTimeout(function(){location.href=h},200)})});
 window.addEventListener('pageshow',function(){d.body.classList.remove('leave')});
 /* lightbox */
 var lb=d.getElementById('lb');
@@ -36,21 +36,21 @@ d.querySelectorAll('form.form').forEach(function(f){
  function err(el,t){var e=d.getElementById(el.id+'-e');if(e)e.textContent=t||'';if(t)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}
  f.addEventListener('submit',function(ev){ev.preventDefault();msg.className='fmsg';msg.textContent='';
   var v=function(n){var e=f.elements[n];return e?e.value.trim():''};
-  if(v('website')){msg.className='fmsg ok';msg.textContent=H?'धन्यवाद।':'Thank you.';return}
+  if(v('website')){msg.className='fmsg ok';msg.textContent=S.thanks;return}
   var bad=0,first=null;
   function need(n,t){var el=f.elements[n];if(!el)return;if(!el.value.trim()){err(el,t);bad++;first=first||el}else err(el,'')}
-  need('name',H?'कृपया नाम लिखें।':'Please enter your name.');
-  var m=f.elements.mobile;if(m){var mv=m.value.replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(mv)){err(m,H?'10 अंक का सही मोबाइल नंबर लिखें।':'Enter a valid 10-digit mobile number.');bad++;first=first||m}else err(m,'')}
-  if(kind==='enq')need('message',H?'कृपया अपना सवाल लिखें।':'Please write your question.');
-  if(kind==='join'&&f.elements.ok&&!f.elements.ok.checked){var oe=d.getElementById('j-ok-e');oe.textContent=H?'आगे बढ़ने के लिए सहमति दें।':'Please tick to continue.';bad++;first=first||f.elements.ok}else if(kind==='join'){d.getElementById('j-ok-e').textContent=''}
-  if(bad){msg.className='fmsg bad';msg.textContent=H?'कृपया ऊपर के लाल निशान वाले खाने ठीक करें।':'Please fix the fields marked above.';if(first)first.focus();return}
+  need('name',S.needName);
+  var m=f.elements.mobile;if(m){var mv=m.value.replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(mv)){err(m,S.badMobile);bad++;first=first||m}else err(m,'')}
+  if(kind==='enq')need('message',S.needMsg);
+  if(kind==='join'&&f.elements.ok&&!f.elements.ok.checked){var oe=d.getElementById('j-ok-e');oe.textContent=S.needOk;bad++;first=first||f.elements.ok}else if(kind==='join'){d.getElementById('j-ok-e').textContent=''}
+  if(bad){msg.className='fmsg bad';msg.textContent=S.fixFields;if(first)first.focus();return}
   var L=[];
-  if(kind==='join'){L=[H?'नमस्ते, मैं ट्रस्ट की सदस्यता में रुचि रखता/रखती हूँ।':'Hello, I am interested in trust membership.',(H?'नाम: ':'Name: ')+v('name')];if(v('father'))L.push((H?'पिता/पति: ':'Father/husband: ')+v('father'));L.push((H?'मोबाइल: ':'Mobile: ')+m.value.replace(/\D/g,''));if(v('address'))L.push((H?'पता: ':'Address: ')+v('address'));if(v('note'))L.push((H?'संदेश: ':'Note: ')+v('note'))}
-  else{L=[H?'नमस्ते, मेरा एक सवाल है।':'Hello, I have a question.',(H?'नाम: ':'Name: ')+v('name'),(H?'मोबाइल: ':'Mobile: ')+m.value.replace(/\D/g,''),(H?'विषय: ':'Topic: ')+v('topic'),v('message')]}
+  if(kind==='join'){L=[S.joinIntro,S.lName+v('name')];if(v('father'))L.push(S.lFather+v('father'));L.push(S.lMobile+m.value.replace(/\D/g,''));if(v('address'))L.push(S.lAddr+v('address'));if(v('note'))L.push(S.lNote+v('note'))}
+  else{L=[S.enqIntro,S.lName+v('name'),S.lMobile+m.value.replace(/\D/g,''),S.lTopic+v('topic'),v('message')]}
   var text=L.join('\n'),link='https://wa.me/'+T+'?text='+encodeURIComponent(text);
   msg.className='fmsg ok';msg.innerHTML='';
-  var p=d.createElement('span');p.textContent=H?'आपका संदेश तैयार है। WhatsApp खुलेगा, वहाँ "भेजें" दबाएँ। अगर न खुले तो नीचे का बटन दबाएँ।':'Your message is ready. WhatsApp will open; tap Send there. If it does not open, use the button below.';
-  var a=d.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.className='btn r';a.style.marginTop='10px';a.textContent=H?'WhatsApp खोलें':'Open WhatsApp';
+  var p=d.createElement('span');p.textContent=S.ready;
+  var a=d.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.className='btn r';a.style.marginTop='10px';a.textContent=S.open;
   msg.appendChild(p);msg.appendChild(d.createElement('br'));msg.appendChild(a);
   window.open(link,'_blank','noopener');f.reset()});
 });
